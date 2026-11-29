@@ -174,3 +174,7 @@ Windows 版（`wingman/`）：MIT，Copyright © 2026 rezoch340 與 jev-chat 貢
 **致謝**：[Jev 聊天助手](https://github.com/jev-chat/jev-chat-jarvis)（Android 原版，Jev 判斷內核與題目來源）、[JevChat-Windows](https://github.com/jev-chat/jev-chat-windows)（Windows 版來源）、[RapidOCR](https://github.com/RapidAI/RapidOCR)（離線中文 OCR）、[windows-capture](https://github.com/NiiightmareXD/windows-capture)（Windows Graphics Capture 的 Python 綁定）、[PyQt-Fluent-Widgets](https://github.com/zhiyiYo/PyQt-Fluent-Widgets)（Windows 版介面元件）、[ML Kit](https://developers.google.com/ml-kit)（Android 離線 OCR）。
 
 **免責聲明**：本專案只處理你自己裝置上、你自己有權查看的聊天。請在自己的裝置上自用，不要裝到別人的手機或電腦上讀別人的聊天。請遵守各聊天軟體的使用條款與當地法規；聊天軟體改版可能讓介面辨識失效。使用本專案造成的後果由使用者自行承擔。
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
