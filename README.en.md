@@ -8,6 +8,10 @@
 
 [中文](README.md) | English
 
+[![Release](https://img.shields.io/github/v/release/SanHsien/jev-chat-jarvis?sort=semver)](https://github.com/SanHsien/jev-chat-jarvis/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/SanHsien)
+
 </div>
 
 > Based on Jev Chat Assistant ([https://github.com/jev-chat/jev-chat-jarvis](https://github.com/jev-chat/jev-chat-jarvis)): this repository is a fork of [`jev-chat/jev-chat-jarvis`](https://github.com/jev-chat/jev-chat-jarvis) (MIT). It is not made or endorsed by the original authors.

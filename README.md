@@ -8,6 +8,10 @@
 
 中文 | [English](README.en.md)
 
+[![Release](https://img.shields.io/github/v/release/SanHsien/jev-chat-jarvis?sort=semver)](https://github.com/SanHsien/jev-chat-jarvis/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/SanHsien)
+
 </div>
 
 > 基於 Jev 聊天助手（[https://github.com/jev-chat/jev-chat-jarvis](https://github.com/jev-chat/jev-chat-jarvis)）二次開發：本 repo fork 自 [`jev-chat/jev-chat-jarvis`](https://github.com/jev-chat/jev-chat-jarvis)（MIT），非原作者出品或背書。
