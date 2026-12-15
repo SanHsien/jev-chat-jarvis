@@ -17,7 +17,7 @@ LINE（Android 與 Windows）的對話副駕 fork，上游是 `jev-chat/jev-chat
 | 項目 | 觸發條件 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
 | 修上游 Android 程式的觀察清單項目（401／429 不重送、`InterruptedException` 不被吞、`parseThree` 容忍前文 `[笑]`） | 維護者決定本 fork 要修（每修一項 `docs/DIVERGENCE.md` 會多一列）或實機撞到金鑰錯／限流多打請求 | 對應單元測試（修前紅、修後綠）；`python tools/check_divergence.py` 通過；`gradlew :app:testDebugUnitTest :app:assembleDebug` 成功 | Claude Sonnet | 深掃報告觀察清單；`docs/DIVERGENCE.md` |
-| 審上游 `c57ecc1`（v1.7）之後的新 release（或要採用的 commit），並把 `app/` 對映到上游 `cn/app/` 再比 | 上游發新 release，或維護者決定採用 baseline 之後的某個 commit（baseline 後上游 tip 目前領先 18 個 commit，本線 `track: release` 只看 release；issue／PR 軸的 failure 走近期表） | `docs/UPSTREAM.md` 新增當次審查一節；`tools/upstream_baseline.json` 的 `reviewed_through` 推進；`python tools/check_upstream_updates.py --strict` 綠 | Claude Sonnet | `tools/upstream_baseline.json`；`docs/UPSTREAM.md` 2026-10-25 一節；接續開發報告「刻意不做」 |
+| 審上游 `c57ecc1`（v1.7）之後的新 release（或要採用的 commit），並把 `app/` 對映到上游 `cn/app/` 再比 | 上游發新 release（2026-12-15 維護者裁決：維持 `track: release`，release 前不分診上游 main 領先的 commit；issue／PR 軸的 failure 走近期表） | `docs/UPSTREAM.md` 新增當次審查一節；`tools/upstream_baseline.json` 的 `reviewed_through` 推進；`python tools/check_upstream_updates.py --strict` 綠 | Claude Sonnet | `tools/upstream_baseline.json`；`docs/UPSTREAM.md` 2026-10-25 一節；接續開發報告「刻意不做」 |
 | LINE 群組聊天的測試案例 | 取得 LINE 群組畫面的真機 dump | `LineExtractorTest` 新增群組案例並通過；`docs/DECISIONS.md` 2026-09-25 群組一節的「未驗證」改為已驗證或更正 | 維護者（取得 dump）→ Claude Sonnet（寫測試） | `docs/DECISIONS.md:205-211` |
 | 重新考慮 v1.7 的「換一組」、常駐卡片、回覆語言跟隨 | 維護者實際使用後覺得需要，或改變「半自動、不自動展開」的定案 | 先在 `docs/DECISIONS.md` 改定案並說明理由，再開工；實作後實機驗收 | 維護者 | `docs/UPSTREAM.md` 2026-10-25 一節 |
 
