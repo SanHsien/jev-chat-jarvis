@@ -1,5 +1,13 @@
 # Fork 決策紀錄 (DECISIONS.md)
 
+## 2026-12-21：上游 issue #86 不採用新增接口預設
+
+- **來源與需求**：[上游 issue #86](https://github.com/jev-chat/jev-chat-jarvis/issues/86) 要求在回覆與視覺接口加入 AI/ML API 預設，判斷接口不變。網頁讀取失敗，原文依指揮者於 2026-12-19 以 GitHub API 查得的 JSON 快照核對。
+- **官方資料與相容性**：issue 提供[官方網站](https://aimlapi.com)及[金鑰管理頁](https://aimlapi.com/app/keys)，並聲明 Base URL 為 `https://api.aimlapi.com/v1`、使用 OpenAI 相容的 `/chat/completions`。本次另查[官方 Text Models 文件](https://docs.aimlapi.com/api-references/text-models-llm)，確認列出相同端點，且示範使用 OpenAI SDK 呼叫。因此文件層面可確認 OpenAI Chat Completions 相容；本 fork 的回覆、視覺實際呼叫與模型可用性均未查證。
+- **裁決：不採用**。維持 2026-09-25 的接口預設白名單：OpenRouter、Vercel AI Gateway、TypeSafe、OpenCode Zen 與自定義；本項不符合既定範圍。自定義接口已是手動設定入口，不另加具名預設，也不匯入提案分支的金鑰繼承或重導向實作。本次不改程式，不新增實作待辦。
+- **水位**：`reviewed_issue_through` 由 82 推進到 86，`reviewed_date` 更新為 2026-12-21；PR 水位、release 水位與 `track: release` 維持不變。移除 ROADMAP 對應分診列。
+- **重新考慮條件**：維護者明確調整接口預設白名單時，再評估設定、金鑰隔離與視覺相容性。
+
 ## 2026-11-09：審查上游 PR #83–#85（無新 release、無新 commit）
 
 Upstream check 轉紅的原因是 3 個新 PR；上游仍無 `v1.7` 之後的 release，`main` tip 仍是 `bd3fe42`（與 2026-10-25 登記的 18 個未隨 release 抵達的 commit 同一批），`reviewed_through`／`reviewed_release` 不動，`reviewed_pr_through` 由 78 推進到 85，`reviewed_date` 為 2026-11-09，issue 水位 #82 不變。逐項證據見 [`UPSTREAM.md`](UPSTREAM.md) 2026-11-09 一節。

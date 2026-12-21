@@ -5,13 +5,12 @@
 
 ## 現況
 
-LINE（Android 與 Windows）的對話副駕 fork，上游是 `jev-chat/jev-chat-jarvis`。2026-12-09 `gh` 查：無 open issue／PR、Dependabot 告警 0；當天合併了三個 Dependabot 升級（#21 ruff、#22 android 群組、#23 github-actions 群組，`b8da31e`），合併後的 CI 查詢當下仍在執行，沒有結論；`621dc1f`（12-06）的 CI 與 CodeQL 成功，但排程的 Upstream check 於 2026-12-07 失敗（原因見近期表）。最新 release 仍是 v1.4.11（2026-09-26）；`CHANGELOG.md` 的 `[未發佈]` 累積了其後的修正與 120 秒硬逾時，尚未發版。上游已審到 v1.7（`c57ecc1`），PR 分診到 #85、issue 到 #82（2026-11-09，`tools/upstream_baseline.json`）。Windows 版半自動換對象重跑語意已於 2026-11-08 定案並實作；2026-11-22 修了 Anthropic 協定起草一律 400 的問題（不再送 `temperature` 與手動 thinking budget，`864e5d1`、`d82e60f`），該修正只有單元測試、沒有以真實金鑰呼叫過，也還沒寫進 `CHANGELOG.md`。Android 截圖／OCR 執行緒與逾時只有編譯加單元測試，沒有實機驗證（`REVIEW.md` 未驗證段）。
+LINE（Android 與 Windows）的對話副駕 fork，上游是 `jev-chat/jev-chat-jarvis`。2026-12-09 `gh` 查：無 open issue／PR、Dependabot 告警 0；當天合併了三個 Dependabot 升級（#21 ruff、#22 android 群組、#23 github-actions 群組，`b8da31e`），合併後的 CI 查詢當下仍在執行，沒有結論；`621dc1f`（12-06）的 CI 與 CodeQL 成功，但排程的 Upstream check 於 2026-12-07 失敗（未審 issue #86 已於 2026-12-21 完成分診，排程轉綠尚待確認）。最新 release 仍是 v1.4.11（2026-09-26）；`CHANGELOG.md` 的 `[未發佈]` 累積了其後的修正與 120 秒硬逾時，尚未發版。上游已審到 v1.7（`c57ecc1`），PR 分診到 #85、issue 到 #86（issue #86 於 2026-12-21 裁決不採用，見 `docs/DECISIONS.md` 與 `tools/upstream_baseline.json`）。Windows 版半自動換對象重跑語意已於 2026-11-08 定案並實作；2026-11-22 修了 Anthropic 協定起草一律 400 的問題（不再送 `temperature` 與手動 thinking budget，`864e5d1`、`d82e60f`），該修正只有單元測試、沒有以真實金鑰呼叫過，也還沒寫進 `CHANGELOG.md`。Android 截圖／OCR 執行緒與逾時只有編譯加單元測試，沒有實機驗證（`REVIEW.md` 未驗證段）。
 
 ## 近期：可以直接動手
 | 項目 | 為什麼 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
 | 實機驗收 `[未發佈]` 的 Android 改動，通過後發 1.4.12 | 截圖回呼與 OCR 改到背景執行緒、判斷／候選 120 秒硬逾時、`stream:false` 都只有編譯＋單元測試；發版前需有人在手機上跑過 | 在實機的 LINE 完成一輪「分析→填入」；斷網或 DNS 卡住時 120 秒內顯示逾時而非一直轉圈；並補記 `864e5d1` 的 Anthropic 協定修正，若有金鑰再以 Anthropic 協定實跑一次起草確認不再 400；通過後 `CHANGELOG.md` 的 `[未發佈]` 變成 `[1.4.12]`，`app/build.gradle.kts` 版號同步，release workflow 成功並出現 APK | 維護者 | `CHANGELOG.md:9-20`；`app/build.gradle.kts:32-33`；`REVIEW.md` 未驗證段 |
-| 分診上游 issue #86（Add AI/ML API as a preset for the reply and vision APIs）並推進水位 | Upstream check 2026-12-07 失敗：issue 軸在 #82 之後多了 #86，release 軸沒有新版（`Nothing to review`）、PR 軸沒有新項；這個 failure 是「有未審項目」，不是工具壞 | 在 `docs/DECISIONS.md` 記下 #86 的採用／不採用裁決與理由；`tools/upstream_baseline.json` 的 `reviewed_issue_through` 推進到 86；`python tools/check_upstream_updates.py --strict` exit 0，下一次排程的 Upstream check 轉綠 | Claude Sonnet | `gh run view 47825626925 --repo SanHsien/jev-chat-jarvis --log`；`docs/UPSTREAM.md` |
 
 ## 中期：等條件成立再做
 | 項目 | 觸發條件 | 驗收方式 | 建議執行者 | 證據 |
