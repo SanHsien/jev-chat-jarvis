@@ -59,7 +59,7 @@
 - 保持乾淨工作目錄，不隨意刪除上游核心程式、資源或依賴。
 - **改到上游持有的檔案，同一個 commit 在 [`docs/DIVERGENCE.md`](docs/DIVERGENCE.md) 加一列**；
   `tools/check_divergence.py` 會擋未登記的改動。
-- commit／push：完成且 gate 通過即 commit 並推 `origin/main`，不開分支、不開 PR。維護者要求時把 `main` squash 成**單一根 commit**（不接上游歷史，基準只以 SHA 記在 `tools/upstream_baseline.json`、`docs/DIVERGENCE-windows.md`）。repo 只留 `main`、最新 release 與其 tag（`repo cleanup` workflow 會自動清理）。
+- commit／push：依 SSOT `C:\GitHub\agent-assets\rules\GLOBAL_RULES.md` 第 20 條（2026-12-22）在 worktree 分支開發（`D:\AgentData\worktrees\jev-chat-jarvis\<任務名>`），小步 commit，gate 通過才 `merge --ff-only` 回 `main` 並推 `origin/main`，不開 PR；只改一兩行文件且沒有其他 agent 在本 repo 時可直接在 main 改。維護者要求時把 `main` squash 成**單一根 commit**（不接上游歷史，基準只以 SHA 記在 `tools/upstream_baseline.json`、`docs/DIVERGENCE-windows.md`）。repo 只留 `main`、最新 release 與其 tag（`repo cleanup` workflow 會自動清理）。
 
 ## 驗證
 
