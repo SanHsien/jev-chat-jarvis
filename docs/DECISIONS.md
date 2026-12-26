@@ -1,5 +1,11 @@
 # Fork 決策紀錄 (DECISIONS.md)
 
+## 2026-12-26：CI 只在 Windows 跑
+
+維護者只使用 Windows（2026-12-22 決定不維護 macOS 與 Linux）。Linux 那一份已移除；`tools/dev_check.ps1` 在 Windows 跑同一套檢查。 Android 建置仍在 Linux runner：它產出 APK，與維護者用哪種電腦無關。
+
+**重審條件**：要在 Linux 或 macOS 上實際使用時。
+
 ## 2026-12-21：上游 issue #86 不採用新增接口預設
 
 - **來源與需求**：[上游 issue #86](https://github.com/jev-chat/jev-chat-jarvis/issues/86) 要求在回覆與視覺接口加入 AI/ML API 預設，判斷接口不變。網頁讀取失敗，原文依指揮者於 2026-12-19 以 GitHub API 查得的 JSON 快照核對。
