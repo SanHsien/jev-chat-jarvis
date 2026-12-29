@@ -47,3 +47,6 @@ upstream-review-report.md
 /wingman/config.json
 /dist/
 /.venv/
+
+# Reports written by the maintenance tools; rerun the tool to get a fresh one.
+/dependency-freshness-report.md
